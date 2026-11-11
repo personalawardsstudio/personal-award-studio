@@ -187,11 +187,6 @@ body {
   }
 }
 
-.print-reveal {
-  animation: print-reveal 9.5s linear infinite;
-  animation-delay: -3.4s;
-}
-
 .print-nozzle {
   animation: nozzle-travel 9.5s linear infinite;
   animation-delay: -3.4s;
