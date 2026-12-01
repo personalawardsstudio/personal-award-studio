@@ -1,90 +1,94 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { CtaButton, CtaPair } from "@/components/cta-pair";
+import { GlassCard } from "@/components/glass-card";
 import { HeroMedia } from "@/components/hero-media";
 import { ProcessAmbient } from "@/components/process-ambient";
+import { ProcessSteps } from "@/components/process-steps";
+import { StudioAmbient } from "@/components/studio-ambient";
 import { WorkList } from "@/components/work-list";
-import { sculpturePrices, site } from "@/lib/site";
+import { homeFaqs, sculpturePrices, site } from "@/lib/site";
 
 const works = [
   {
-    title: "ZARA",
-    meta: "Francia bulldog · keretes dombormű",
+    title: "ZARA – egyedi dombormű francia bulldogról, fekete keretben",
+    meta: "Keretes dombormű",
     note: "A portré a pajzson, a név arany betűkkel. A mögöttes kép a valódi darab.",
     show: {
       src: "/munkak/zara-keret.jpg",
-      alt: "ZARA, fehér francia bulldog dombormű fekete keretben",
+      alt: "ZARA, fehér francia bulldog dombormű fekete keretben, aranyszínű névvel",
     },
     proof: {
       src: "/munkak/proof/zara.jpg",
-      alt: "ZARA keretes portré a valódi fényben, asztalon",
+      alt: "ZARA francia bulldog keretes portréja asztalon, valódi fényben",
     },
   },
   {
-    title: "Samu",
-    meta: "Uszkár kisplasztika · név a talpon",
+    title: "Samu – névre szóló uszkár kutyaszobor a fotói alapján",
+    meta: "Kisplasztika",
     note: "Elöl a stúdiófotó, mögötte a szobor az igazi Samu mellett.",
     show: {
       src: "/munkak/samu-szobor.jpg",
-      alt: "Samu, fekete uszkár kisplasztika, a név a talpon",
+      alt: "Samu, ülő fekete uszkár szobor, a név a talapzaton",
     },
     proof: {
       src: "/munkak/proof/samu.jpg",
-      alt: "Samu kisplasztikája a valódi uszkár mellett",
+      alt: "Samu uszkár szobra az igazi Samu mellett",
     },
   },
   {
-    title: "III. Fehérpart kupa",
-    meta: "Pontydíj · arany, ezüst, réz",
+    title: "III. Fehérpart kupa – egyedi ponty díjsorozat horgászversenyre",
+    meta: "Díjsorozat",
     note: "Azonos forma, eltérő helyezés. A mögöttes kép a valódi sorozat.",
     show: {
       src: "/munkak/feherpart-sor.jpg",
-      alt: "Három pontydíj stúdiófotója",
+      alt: "III. Fehérpart kupa: ponty díjsorozat arany-, ezüst- és rézszínben",
     },
     proof: {
       src: "/munkak/proof/feherpart.jpg",
-      alt: "A három valódi Fehérpart kupa az ablaknál",
+      alt: "A III. Fehérpart kupa három pontydíja az ablaknál",
     },
   },
   {
-    title: "Padel kupa",
-    meta: "Ütő és labda · feliratos plakett",
+    title: "Padel trófea – egyedi forma ütővel és labdával, gravírozott plakettel",
+    meta: "Egyedi kupa",
     note: "A sportág formája a díj. A mögöttes kép a kész, átadott darab.",
     show: {
       src: "/munkak/padel-kupa.jpg",
-      alt: "Aranyszínű padel kupa stúdiófotója",
+      alt: "Aranyszínű padel trófea ütővel és labdával, fekete talpon",
     },
     proof: {
       src: "/munkak/proof/padel.png",
-      alt: "Valódi padel kupa plakettel",
+      alt: "Átadott padel trófea feliratos plakettel",
     },
   },
   {
-    title: "Pablo",
-    meta: "Francia bulldog · pajzs",
+    title: "Pablo – francia bulldog portré díszpajzson",
+    meta: "Pajzs",
     note: "Elöl a pajzs stúdiófotója, mögötte a valódi darab kézben — nem az álló kisplasztika.",
     show: {
       src: "/munkak/pajzs.jpg",
-      alt: "Pablo francia bulldog pajzs stúdiófotója elölről",
+      alt: "Pablo, francia bulldog portré pajzson, elölről",
       label: "Elöl",
     },
     proof: {
       src: "/munkak/proof/pablo.jpg",
-      alt: "Pablo pajzs a tenyérben, valódi fényben",
+      alt: "Pablo francia bulldog pajzsa tenyérben",
       label: "Hátul",
     },
   },
   {
-    title: "Padel érem",
-    meta: "Fekete érem · ezüst szalag",
+    title: "Padel érem – egyedi tervezésű, logózott érem ezüst szalaggal",
+    meta: "Egyedi érem",
     note: "A logó az éremlapra kerül. A mögöttes kép a valódi darab.",
     show: {
       src: "/munkak/erem.jpg",
-      alt: "Padel érem stúdiófotója",
+      alt: "Fekete padel érem logóval, ezüst szalaggal",
     },
     proof: {
       src: "/munkak/proof/erem.jpg",
-      alt: "Valódi padel érem szalaggal",
+      alt: "Padel érem szalaggal, valódi fényben",
     },
   },
 ];
@@ -92,70 +96,94 @@ const works = [
 const steps = [
   {
     title: "Alkalom",
-    text: "Írd meg, kiről vagy miről szól a tárgy. Küldd el a nevet és az átadás tervezett dátumát.",
+    text: "Írd meg, kiről vagy miről szól a tárgy – a kedvenced nevét vagy az eseményt –, és ha van, a tervezett átadás dátumát is.",
   },
   {
     title: "Irány",
-    text: "A portré formáját vagy a díj motívumát egyeztetjük. A keret, a talp és a felirat is része az elképzelésnek.",
+    text: "Egyeztetjük a portré formáját vagy a díj motívumát. A keret, a talp és a felirat is része az elképzelésnek.",
   },
   {
     title: "Modell",
-    text: "Elkészítjük a térbeli modellt. A bemutatás és a jóváhagyás rendjét az ajánlat rögzíti.",
+    text: "Elkészítjük a térbeli modellt, megmutatjuk neked, és csak a jóváhagyásod után kezdünk nyomtatni.",
   },
   {
     title: "Gyártás",
-    text: "A modellből nyomtatott tárgy lesz. A felület és a név a kész darab része.",
+    text: "A modellből nyomtatott tárgy lesz. A felületet kézzel alakítjuk, a név pedig a kész darab része marad.",
   },
   {
     title: "Átadás",
-    text: "Az átvétel és a szállítás módját az ajánlatban rögzítjük.",
+    text: "Az átvétel és a szállítás módját az ajánlatban rögzítjük, az alkalomhoz igazítva.",
   },
 ];
 
-const faqs = [
-  {
-    q: "Milyen fotókat küldjek a portréhoz?",
-    a: "Éles képet küldj, amelyen jól látszik az arc és a testtartás. Ha van, mellékelj más nézetet is. Kevés fotónál előbb tisztázzuk, mi mutatható meg hitelesen.",
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/brand/logo-stack.jpg`,
+  description:
+    "Kutyaszobor, keretes állatportré, egyedi kupa, érem és díjsorozat saját budapesti műhelyből.",
+  email: site.email,
+  telephone: "+36304591699",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.city,
+    addressCountry: "HU",
   },
-  {
-    q: "Mi történik, ha nem ismerek rá?",
-    a: "A cél a felismerhető karakter, nem a fotografikus egyezés. Írd meg, melyik vonás nem stimmel. A modell ellenőrzését és a javítás rendjét az ajánlat rögzíti.",
-  },
-  {
-    q: "Mennyibe kerül egy kutyaszobor?",
-    a: "Fix méretárak: 15 cm 9 990 Ft, 20 cm 12 990 Ft, 25 cm 15 990 Ft. A keretes portré és a díjsorozat ára az ajánlatban szerepel.",
-  },
-  {
-    q: "Készülhet díjsorozat különböző helyezésekkel?",
-    a: "Igen. A Fehérpart kupa pontyszobrai közös formát kaptak, eltérő színnel és helyezéssel. A sorozat összetartozik, a feliratok különbözhetnek.",
-  },
-  {
-    q: "Rákerülhet a logónk és a helyezés?",
-    a: "Igen. Küldd el a grafikát és a pontos feliratokat. Az elfogadott fájlformátumot az ajánlatban egyeztetjük.",
-  },
-  {
-    q: "Mikorra készül el, és hogyan jut el hozzám?",
-    a: "A határidőt és az átadás módját az ajánlatban rögzítjük.",
-  },
-];
+  sameAs: site.socials.map((item) => item.href),
+};
 
 export default function Home() {
   return (
     <main>
-      <section className="border-b border-line lg:grid lg:min-h-[100svh] lg:grid-cols-2">
-        <div className="flex flex-col justify-center px-5 pt-32 pb-14 sm:px-8 lg:py-28 lg:pr-14 lg:pl-[max(2rem,calc((100%-72rem)/2+2rem))]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
+
+      <section className="relative isolate min-h-[100svh] overflow-hidden border-b border-line">
+        <HeroMedia />
+        <div className="relative z-10 flex min-h-[100svh] flex-col justify-center px-5 pt-32 pb-16 sm:px-8 lg:px-[max(2rem,calc((100%-72rem)/2+2rem))] lg:pb-24">
           <p className="animate-rise font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
             {site.name} · {site.city}
           </p>
-          <h1 className="animate-rise mt-6 max-w-xl font-display text-[2.75rem] leading-[1.04] text-balance sm:text-6xl lg:text-[3.35rem] xl:text-[3.75rem]">
-            Egyéni díjak.{" "}
-            <em className="italic text-accent-soft">Szobrok. Díszek.</em>
+          <h1
+            className="animate-rise mt-6 max-w-2xl font-display text-[2.55rem] leading-[1.06] text-balance sm:text-5xl lg:text-[3.15rem] xl:text-[3.5rem]"
+            style={{ animationDelay: "0.12s" }}
+          >
+            Állatportré névvel.{" "}
+            <em className="italic text-accent-soft">
+              Egyedi kupa és érem az alkalomhoz.
+            </em>
           </h1>
-          <p className="animate-rise mt-6 max-w-md text-base leading-7 text-muted sm:text-lg">
-            {site.tagline}. {site.tech} technológia · {site.materials}.{" "}
-            {site.legalForm}, {site.city}.
+          <p
+            className="animate-rise mt-6 max-w-md text-base leading-7 text-muted sm:text-lg"
+            style={{ animationDelay: "0.24s" }}
+          >
+            {site.heroLede}
           </p>
-          <div className="animate-rise mt-9 flex flex-col gap-3 sm:flex-row">
+          <div
+            className="animate-rise mt-9 flex flex-col gap-3 sm:flex-row"
+            style={{ animationDelay: "0.36s" }}
+          >
             <Link
               href="/kapcsolat?tema=portre"
               className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
@@ -164,15 +192,23 @@ export default function Home() {
             </Link>
             <Link
               href="/kapcsolat?tema=dij"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm text-foreground transition-colors hover:border-accent hover:text-accent-soft"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong bg-background/30 px-6 text-sm text-foreground backdrop-blur-sm transition-colors hover:border-accent hover:text-accent-soft"
             >
               Díjat kérek egy alkalomra
             </Link>
           </div>
-        </div>
-        <div className="relative lg:min-h-[100svh] lg:border-l lg:border-line">
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-28 bg-gradient-to-b from-background via-background/70 to-transparent lg:block" />
-          <HeroMedia />
+          <Link
+            href="/#szobrok"
+            className="animate-rise group mt-12 inline-flex w-fit items-center gap-3 rounded-full border border-line bg-background/40 py-2 pr-4 pl-2 backdrop-blur-sm transition-colors hover:border-accent/60"
+            style={{ animationDelay: "0.5s" }}
+          >
+            <span className="rounded-full bg-accent/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-accent-soft uppercase">
+              {sculpturePrices[0].price}-tól
+            </span>
+            <span className="text-sm text-foreground/85 transition-colors group-hover:text-accent-soft">
+              Kutyaszobor · {site.city}i műhely
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -181,13 +217,16 @@ export default function Home() {
           <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
             01 — Hogyan készül
           </p>
+          <h2 className="mt-4 max-w-2xl font-display text-3xl text-balance sm:text-4xl">
+            Hogyan készül a portré és a díj?
+          </h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <article className="rounded-sm border border-line bg-panel p-6 sm:p-8">
+            <GlassCard as="article" className="p-6 sm:p-8">
               <div className="grid grid-cols-2 gap-3">
                 <div className="glow-frame relative aspect-[3/4] overflow-hidden rounded-sm bg-[#100f0d]">
                   <Image
                     src="/munkak/folyamat/samu-foto.jpg"
-                    alt="Samu, a valódi uszkár — kiinduló fotó"
+                    alt="Samu, az igazi uszkár: a kiinduló fotó a szoborhoz"
                     fill
                     className="object-cover"
                     sizes="(min-width: 768px) 18vw, 42vw"
@@ -196,26 +235,27 @@ export default function Home() {
                 <div className="glow-frame relative aspect-[3/4] overflow-hidden rounded-sm bg-[#100f0d]">
                   <Image
                     src="/munkak/folyamat/pablo-foto.jpg"
-                    alt="Pablo, a valódi francia bulldog — kiinduló fotó"
+                    alt="Pablo, az igazi francia bulldog: a kiinduló fotó"
                     fill
                     className="object-cover"
                     sizes="(min-width: 768px) 18vw, 42vw"
                   />
                 </div>
               </div>
-              <h2 className="mt-7 font-display text-2xl">Amit te adsz</h2>
+              <h3 className="mt-7 font-display text-2xl">Amit te adsz</h3>
               <p className="mt-4 text-sm leading-6 text-muted">
-                Portréhoz küldd el az állat fotóit és a nevét. Díjhoz írd meg
-                az alkalmat, a darabszámot és a helyezéseket. Ha van logód,
-                küldd el azt is.
+                Ha állatportrét szeretnél, csak küldj néhány jól sikerült fotót
+                a kutyádról vagy macskádról, és írd meg a nevét. Egyedi díjnál
+                mesélj az alkalomról, add meg a darabszámot, a helyezéseket, és
+                ha van logótok, csatold azt is.
               </p>
-            </article>
-            <article className="rounded-sm border border-line bg-panel p-6 sm:p-8">
+            </GlassCard>
+            <GlassCard as="article" className="p-6 sm:p-8">
               <div className="grid grid-cols-2 gap-3">
                 <div className="glow-frame relative aspect-[3/4] overflow-hidden rounded-sm bg-[#100f0d]">
                   <Image
                     src="/munkak/folyamat/samu-szobor.jpg"
-                    alt="Samu kész kisplasztika"
+                    alt="Samu kész szobra a fotó alapján"
                     fill
                     className="object-contain p-2"
                     sizes="(min-width: 768px) 18vw, 42vw"
@@ -224,22 +264,24 @@ export default function Home() {
                 <div className="glow-frame relative aspect-[3/4] overflow-hidden rounded-sm bg-[#100f0d]">
                   <Image
                     src="/munkak/folyamat/pablo-szobor.jpg"
-                    alt="Pablo kész kisplasztika"
+                    alt="Pablo kész portréja a fotó alapján"
                     fill
                     className="object-contain p-2"
                     sizes="(min-width: 768px) 18vw, 42vw"
                   />
                 </div>
               </div>
-              <h2 className="mt-7 font-display text-2xl">Amit mi készítünk</h2>
+              <h3 className="mt-7 font-display text-2xl">Amit mi készítünk</h3>
               <p className="mt-4 text-sm leading-6 text-muted">
-                A fotóból vagy az alkalom motívumából térbeli modellt
-                készítünk. A formát {site.tech} technológiával nyomtatjuk,{" "}
-                {site.materials} anyagból, és kialakítjuk a felületét. A
-                tárgyhoz talp vagy keret készül.
+                A fotó vagy az esemény hangulata alapján megtervezzük a 3D
+                modellt, majd modern 3D nyomtatással ({site.tech}{" "}
+                technológiával, strapabíró {site.materials} anyagból) keltjük
+                életre. A nyers nyomatot kézzel dolgozzuk el, végül pedig
+                stabil talpat vagy elegáns keretet kap.
               </p>
-            </article>
+            </GlassCard>
           </div>
+          <CtaPair className="mt-10" />
         </Container>
       </section>
 
@@ -254,7 +296,7 @@ export default function Home() {
                 <div className="relative aspect-[3/4]">
                   <Image
                     src="/munkak/proof/samu.jpg"
-                    alt="Samu szobra az igazi uszkár mellett"
+                    alt="Samu uszkár szobra az igazi Samu mellett"
                     fill
                     className="object-cover"
                     sizes="112px"
@@ -267,7 +309,7 @@ export default function Home() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-line bg-[#100f0d]">
                 <Image
                   src="/munkak/samu-szobor.jpg"
-                  alt="Samu uszkár kisplasztika, a név a talpon"
+                  alt="Samu, ülő fekete uszkár szobor, a név a talapzaton"
                   fill
                   className="object-contain p-5 pb-36 sm:p-8 sm:pb-40"
                   sizes="(min-width: 1024px) 26rem, 88vw"
@@ -297,23 +339,21 @@ export default function Home() {
                 02 — Kutyaszobor
               </p>
               <h2 className="mt-4 font-display text-4xl text-balance sm:text-5xl lg:text-6xl">
-                A te kutyád. Fix méret. Fix ár.
+                Kutyaszobor fotóról, névvel. Fix méret, fix ár.
               </h2>
               <p className="mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">
-                Személyes kisplasztika a fotóid alapján. A név a talpon. Az ár
-                a szobron — három méret, egy lista. Keretes portré és díjsorozat
-                külön ajánlat.
+                Kézzel utómunkázott kutyaszobor a saját fotóid alapján,
+                kedvenced nevével a talapzaton. Három fix méret közül
+                választhatsz, átlátható árakon – a keretes portrékra és a
+                díjsorozatokra pedig egyedi ajánlatot adunk.
               </p>
               <p className="mt-6 text-xs leading-5 text-muted">
                 Az ár a személyes állatszoborra vonatkozik. Szállítás és
                 különleges utómunka az ajánlatban.
               </p>
-              <Link
-                href="/kapcsolat?tema=portre"
-                className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink hover:bg-accent-soft"
-              >
-                Szobrot kérek
-              </Link>
+              <CtaButton href="/kapcsolat?tema=portre" className="mt-8">
+                Mutasd a kutyádat
+              </CtaButton>
             </div>
           </div>
         </Container>
@@ -331,61 +371,80 @@ export default function Home() {
                 03 — Folyamat
               </p>
               <h2 className="mt-4 font-display text-4xl text-balance sm:text-5xl">
-                Öt lépés. Egy műhely.
+                Öt lépés a fotótól az átadásig
               </h2>
+              <CtaPair className="mt-8" />
             </div>
-            <ol className="lg:col-span-8">
-              {steps.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="grid gap-4 border-t border-line py-7 sm:grid-cols-12"
-                >
-                  <p className="font-mono text-[11px] tracking-[0.2em] text-accent sm:col-span-2">
-                    0{index + 1}
-                  </p>
-                  <h3 className="font-display text-2xl sm:col-span-3">{step.title}</h3>
-                  <p className="text-sm leading-6 text-muted sm:col-span-7">{step.text}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="lg:col-span-8">
+              <ProcessSteps steps={steps} />
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="border-t border-line py-24 sm:py-32">
-        <Container>
+      <section className="relative isolate min-h-[36rem] overflow-hidden border-t border-line py-24 sm:min-h-[40rem] sm:py-32">
+        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+          <Image
+            src="/brand/ket-ajto-bg-v4.jpg"
+            alt=""
+            fill
+            priority
+            className="object-cover object-[50%_72%] scale-105 blur-[6px]"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-background/28" />
+          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-background to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent" />
+        </div>
+        <Container className="relative z-10">
           <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
             04 — Két ajtó
           </p>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2">
-            <article className="bg-panel p-8 sm:p-10">
-              <h2 className="font-display text-3xl">A te állatod</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <GlassCard as="article" className="p-8 sm:p-10">
+              <h2 className="font-display text-3xl">
+                Személyes állatportré: kutya, macska
+              </h2>
               <p className="mt-5 max-w-md text-sm leading-6 text-muted">
-                A kutyád vagy a macskád felismerhető vonásai kerülnek a
-                tárgyra. A neve is rajta van. Keretes domborműként vagy
-                kisplasztikaként készül. Samu az élő kutya mellett látható.
+                A kutyád vagy macskád felismerhető vonásai kerülnek a tárgyra, a
+                nevével együtt. Keretes domborműként vagy kis szoborként,
+                talapzaton készül.{" "}
+                <Link
+                  href="/#munkak"
+                  className="text-foreground underline decoration-line-strong underline-offset-4 hover:text-accent-soft"
+                >
+                  Samu szobra az igazi kutya mellett
+                </Link>{" "}
+                látható: az ülő uszkár tartása a szobron is visszaköszön.
               </p>
-              <Link
-                href="/kapcsolat?tema=portre"
-                className="mt-8 inline-flex text-sm text-foreground underline decoration-line-strong underline-offset-4 hover:text-accent-soft"
-              >
+              <CtaButton href="/kapcsolat?tema=portre" className="mt-8">
                 Mutasd a kutyádat
-              </Link>
-            </article>
-            <article className="bg-panel p-8 sm:p-10">
-              <h2 className="font-display text-3xl">Az alkalom díja</h2>
+              </CtaButton>
+            </GlassCard>
+            <GlassCard as="article" className="p-8 sm:p-10">
+              <h2 className="font-display text-3xl">
+                Egyedi kupa, érem és díjsorozat
+              </h2>
               <p className="mt-5 max-w-md text-sm leading-6 text-muted">
-                A díj formája is az eseményhez tartozik. Nem csak a felirat
-                változik. Egyedi kupa, érem vagy teljes díjsorozat készülhet a
-                versenyedhez vagy a céges alkalomhoz.
+                A díj formája is az eseményhez tartozik, nem csak a felirat. A{" "}
+                <Link
+                  href="/#munkak"
+                  className="text-foreground underline decoration-line-strong underline-offset-4 hover:text-accent-soft"
+                >
+                  III. Fehérpart kupa díjsorozat
+                </Link>{" "}
+                pontyszobrai közös formát kaptak, a helyezést szín és felirat
+                jelöli. Egyedi kupa, érem vagy teljes díjsorozat készülhet
+                horgászversenyre, sporteseményre vagy céges alkalomra.
               </p>
-              <Link
+              <CtaButton
                 href="/kapcsolat?tema=dij"
-                className="mt-8 inline-flex text-sm text-foreground underline decoration-line-strong underline-offset-4 hover:text-accent-soft"
+                variant="secondary"
+                className="mt-8"
               >
                 Díjat kérek egy alkalomra
-              </Link>
-            </article>
+              </CtaButton>
+            </GlassCard>
           </div>
         </Container>
       </section>
@@ -397,7 +456,7 @@ export default function Home() {
               05 — Munkák
             </p>
             <h2 className="mt-4 font-display text-4xl text-balance sm:text-5xl">
-              Bemutató elöl, valódi darab mögötte.
+              Munkák: állatportrék és egyedi díjak
             </h2>
             <p className="mt-5 text-sm leading-6 text-muted">
               A kisebb bemutatófotó előtt áll. Mögötte a kézben vagy asztalon
@@ -407,45 +466,74 @@ export default function Home() {
           </div>
 
           <WorkList works={works} />
+          <CtaPair className="mt-14" />
         </Container>
       </section>
 
-      <section className="border-t border-line py-24 sm:py-32">
-        <Container>
-          <div className="max-w-2xl">
-              <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
-                06 — A stúdió
-              </p>
-              <div className="relative mt-6 h-24 w-40 sm:h-28 sm:w-48">
+      <section className="studio relative isolate overflow-hidden border-t border-line">
+        <StudioAmbient />
+        <Container className="relative z-10 flex min-h-[44rem] items-center py-24 sm:min-h-[48rem] sm:py-32">
+          <div className="max-w-xl">
+            <div className="studio-reveal flex items-center gap-4">
+              <span className="relative block h-12 w-20 shrink-0">
                 <Image
                   src="/brand/logo-stack.jpg"
                   alt=""
                   fill
                   className="object-contain object-left mix-blend-lighten"
-                  sizes="192px"
+                  sizes="80px"
                   aria-hidden
                 />
-              </div>
-              <h2 className="mt-6 font-display text-4xl text-balance sm:text-5xl">
-                A forma is az alkalomhoz készül.
-              </h2>
-              <div className="mt-5 max-w-md space-y-4 text-sm leading-6 text-muted sm:text-base">
-                <p>
-                  A katalóguskupán gyakran csak a gravírozás személyes. A nyers
-                  nyomat még nem kész díj. A {site.name} a kettő között
-                  dolgozik.
-                </p>
-                <p>
-                  {site.city}. {site.legalForm}. {site.tagline}.{" "}
-                  {site.tech} · {site.materials}.
-                </p>
-              </div>
-              <Link
-                href="/rolunk"
-                className="mt-8 inline-flex text-sm text-foreground underline decoration-line-strong underline-offset-4 hover:text-accent-soft"
-              >
-                A műhelyről bővebben
-              </Link>
+              </span>
+              <span className="h-px w-10 bg-accent/50" />
+              <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+                06 — A stúdió
+              </p>
+            </div>
+            <h2
+              className="studio-reveal mt-8 font-display text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl"
+              style={{ "--reveal-i": 1 } as React.CSSProperties}
+            >
+              A műhely, ahol a{" "}
+              <em className="text-accent-soft">forma</em> is személyes.
+            </h2>
+            <p
+              className="studio-reveal mt-7 max-w-md text-base leading-7 text-muted"
+              style={{ "--reveal-i": 2 } as React.CSSProperties}
+            >
+              A katalóguskupán gyakran csak a gravírozás személyes. A nyers
+              nyomat még nem kész díj. A {site.name} a kettő között dolgozik:
+              egyedi díjat és állatportrét tervez, az alkalomhoz vagy az
+              állathoz igazítva.
+            </p>
+            <dl
+              className="studio-reveal mt-10 grid max-w-lg grid-cols-3 border-t border-line-strong"
+              style={{ "--reveal-i": 3 } as React.CSSProperties}
+            >
+              {[
+                { k: site.city, v: "saját műhely" },
+                { k: "Egy kéz", v: "tervtől az átadásig" },
+                { k: site.tech, v: site.materials },
+              ].map((item) => (
+                <div key={item.k} className="pt-5 pr-4">
+                  <dt className="font-display text-2xl text-foreground">
+                    {item.k}
+                  </dt>
+                  <dd className="mt-1 font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+                    {item.v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div
+              className="studio-reveal mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
+              style={{ "--reveal-i": 4 } as React.CSSProperties}
+            >
+              <CtaButton href="/kapcsolat">Írj nekünk</CtaButton>
+              <CtaButton href="/rolunk" variant="link">
+                A budapesti műhelyről bővebben
+              </CtaButton>
+            </div>
           </div>
         </Container>
       </section>
@@ -456,20 +544,40 @@ export default function Home() {
             <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
               07 — Kérdések
             </p>
-            <h2 className="mt-4 font-display text-4xl">Mielőtt írsz</h2>
+            <h2 className="mt-4 font-display text-4xl text-balance">
+              Gyakori kérdések kutyaszoborról és egyedi díjról
+            </h2>
           </div>
           <div className="lg:col-span-8">
-            {faqs.map((item) => (
-              <details key={item.q} className="group border-t border-line py-6 last:border-b">
+            {homeFaqs.map((item) => (
+              <details
+                key={item.q}
+                className="group border-t border-line py-6 last:border-b"
+              >
                 <summary className="cursor-pointer list-none font-display text-xl [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center justify-between gap-6">
                     {item.q}
-                    <span className="text-accent transition group-open:rotate-45">+</span>
+                    <span className="text-accent transition group-open:rotate-45">
+                      +
+                    </span>
                   </span>
                 </summary>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-muted">{item.a}</p>
+                <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
+                  {item.a}
+                </p>
+                {item.q === "Mennyibe kerül egy kutyaszobor?" ? (
+                  <p className="mt-3">
+                    <Link
+                      href="/#szobrok"
+                      className="text-sm text-foreground underline decoration-line-strong underline-offset-4 hover:text-accent-soft"
+                    >
+                      Kutyaszobor árak
+                    </Link>
+                  </p>
+                ) : null}
               </details>
             ))}
+            <CtaPair className="mt-10" />
           </div>
         </Container>
       </section>
@@ -484,20 +592,7 @@ export default function Home() {
               Kinek készül a következő tárgy?
             </h2>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/kapcsolat?tema=portre"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink hover:bg-accent-soft"
-            >
-              Mutasd a kutyádat
-            </Link>
-            <Link
-              href="/kapcsolat?tema=dij"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm hover:border-accent"
-            >
-              Díjat kérek egy alkalomra
-            </Link>
-          </div>
+          <CtaPair />
         </Container>
       </section>
     </main>

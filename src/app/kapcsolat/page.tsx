@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { Container } from "@/components/container";
 import { PageIntro } from "@/components/page-intro";
+import { SocialLinks } from "@/components/social-links";
 import { inquiryFromTopic, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Kapcsolat",
-  description: `Írj a ${site.name} műhelynek. ${site.tagline}. ${site.city}.`,
+  title: "Kapcsolat, ajánlatkérés",
+  description:
+    "Kérj ajánlatot kutyaszoborra, keretes állatportréra vagy egyedi kupára, éremre. Írd meg az állat nevét vagy az alkalmat, és küldd a fotókat.",
+  alternates: { canonical: "/kapcsolat" },
 };
 
 export default function ContactPage({
@@ -19,8 +23,8 @@ export default function ContactPage({
     <main>
       <PageIntro
         eyebrow="Kapcsolat"
-        title="Írj a műhelynek."
-        lede={`${site.tagline}. ${site.city}.`}
+        title="Kérj ajánlatot portréra vagy díjra"
+        lede="Portréhoz írd meg a kutyád vagy macskád nevét, és csatold a fotókat. Díjhoz az alkalmat, a darabszámot és a helyezéseket. Budapest."
       />
 
       <section className="py-16 sm:py-24">
@@ -45,7 +49,10 @@ export default function ContactPage({
                   Telefon
                 </dt>
                 <dd className="mt-2">
-                  <a href={site.phoneHref} className="text-foreground hover:text-accent">
+                  <a
+                    href={site.phoneHref}
+                    className="text-foreground hover:text-accent"
+                  >
                     {site.phone}
                   </a>
                 </dd>
@@ -55,11 +62,17 @@ export default function ContactPage({
                   Műhely
                 </dt>
                 <dd className="mt-2 text-foreground">{site.city}</dd>
-                <dd className="mt-1 text-sm text-muted">
-                  {site.legalForm}
-                </dd>
+                <dd className="mt-1 text-sm text-muted">{site.legalForm}</dd>
                 <dd className="mt-1 text-sm text-muted">
                   {site.tech} · {site.materials}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
+                  Instagram
+                </dt>
+                <dd className="mt-3">
+                  <SocialLinks showHandle />
                 </dd>
               </div>
             </dl>
@@ -68,6 +81,16 @@ export default function ContactPage({
             <Suspense fallback={<ContactForm />}>
               <TopicForm searchParams={searchParams} />
             </Suspense>
+            <p className="mt-6 text-sm text-muted">
+              Az adataid kezeléséről az{" "}
+              <Link
+                href="/adatkezeles"
+                className="text-foreground underline decoration-line-strong underline-offset-4 hover:text-accent-soft"
+              >
+                adatkezelési tájékoztatóban
+              </Link>{" "}
+              olvashatsz.
+            </p>
           </div>
         </Container>
       </section>

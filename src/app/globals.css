@@ -148,58 +148,261 @@ body {
   animation: layer-grow 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes print-reveal {
-  0%,
-  7% {
-    clip-path: inset(94% 0 0 0);
+/* Process flowchart reveal */
+.process-flow {
+  --rail-x: 1.15rem;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.process-flow__rail {
+  pointer-events: none;
+  position: absolute;
+  top: 1.15rem;
+  bottom: 1.4rem;
+  left: var(--rail-x);
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(176, 141, 92, 0.55),
+    rgba(176, 141, 92, 0.18) 55%,
+    rgba(243, 238, 228, 0.08)
+  );
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  opacity: 0.35;
+  transition:
+    transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+}
+
+.process-flow.is-visible .process-flow__rail {
+  transform: translateX(-50%) scaleY(1);
+  opacity: 1;
+}
+
+.process-flow__step {
+  --step-i: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.3rem 1fr;
+  gap: 1rem 1.15rem;
+  padding: 0.85rem 0 1.35rem;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.18s + var(--step-i) * 0.16s);
+}
+
+.process-flow.is-visible .process-flow__step {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process-flow__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 193, 154, 0.35);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(217, 193, 154, 0.28), transparent 55%),
+    rgba(12, 11, 10, 0.92);
+  box-shadow:
+    0 0 0 4px rgba(9, 9, 8, 0.88),
+    0 0 22px rgba(176, 141, 92, 0.16);
+  transform: scale(0.72);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.22s + var(--step-i) * 0.16s);
+}
+
+.process-flow.is-visible .process-flow__node {
+  transform: scale(1);
+}
+
+.process-flow__pulse {
+  pointer-events: none;
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 1px solid rgba(176, 141, 92, 0.35);
+  opacity: 0;
+  scale: 0.85;
+}
+
+.process-flow.is-visible .process-flow__pulse {
+  animation: process-pulse 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.28s + var(--step-i) * 0.16s);
+}
+
+.process-flow__num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent-soft);
+}
+
+.process-flow__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(217, 193, 154, 0.16);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(243, 238, 228, 0.08),
+      rgba(18, 18, 17, 0.42) 45%,
+      rgba(12, 11, 10, 0.5)
+    );
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  padding: 1rem 1.1rem 1.15rem;
+  box-shadow:
+    inset 0 1px 0 rgba(243, 238, 228, 0.08),
+    0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+@media (min-width: 640px) {
+  .process-flow {
+    --rail-x: 1.35rem;
   }
-  74%,
-  90% {
-    clip-path: inset(4% 0 0 0);
+
+  .process-flow__step {
+    grid-template-columns: 2.7rem 9.5rem 1fr;
+    align-items: start;
+    gap: 1rem 1.35rem;
+    padding: 1rem 0 1.5rem;
+  }
+
+  .process-flow__node {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  .process-flow__card {
+    display: contents;
+  }
+
+  .process-flow__card h3 {
+    padding-top: 0.35rem;
+  }
+
+  .process-flow__card p {
+    padding-top: 0.45rem;
+    max-width: 36rem;
+  }
+}
+
+@keyframes process-pulse {
+  0% {
+    opacity: 0.7;
+    scale: 0.9;
   }
   100% {
-    clip-path: inset(94% 0 0 0);
-  }
-}
-
-.print-reveal {
-  animation: print-reveal 9.5s linear infinite;
-  animation-delay: -3.4s;
-}
-
-@keyframes nozzle-travel {
-  0%,
-  7% {
-    top: 94%;
     opacity: 0;
+    scale: 1.55;
   }
-  14% {
+}
+
+/* Ambient warm light that follows the cursor */
+.cursor-light {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--cursor-x, -200px) var(--cursor-y, -200px),
+    rgba(217, 193, 154, 0.22),
+    rgba(176, 141, 92, 0.1) 28%,
+    transparent 64%
+  );
+}
+
+html.has-cursor-light .cursor-light {
+  opacity: 1;
+}
+
+/* Floating glass panels */
+.glass-card {
+  --spot-x: 50%;
+  --spot-y: 38%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(217, 193, 154, 0.22);
+  background:
+    linear-gradient(
+      160deg,
+      rgba(243, 238, 228, 0.14) 0%,
+      rgba(24, 23, 20, 0.55) 38%,
+      rgba(12, 11, 10, 0.62) 100%
+    );
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 238, 228, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 22px 48px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(176, 141, 92, 0.06);
+  transform: translateY(0) scale(1);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card__shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.7;
+  transition: opacity 0.4s ease;
+  background:
+    radial-gradient(
+      460px circle at var(--spot-x) var(--spot-y),
+      rgba(217, 193, 154, 0.28),
+      rgba(176, 141, 92, 0.08) 42%,
+      transparent 62%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(243, 238, 228, 0.16) 0%,
+      transparent 34%,
+      transparent 70%,
+      rgba(176, 141, 92, 0.1) 100%
+    );
+}
+
+.glass-card__body {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    border-color: rgba(217, 193, 154, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(243, 238, 228, 0.22),
+      0 0 0 1px rgba(176, 141, 92, 0.18),
+      0 32px 68px rgba(0, 0, 0, 0.55),
+      0 0 56px rgba(176, 141, 92, 0.18);
+  }
+
+  .glass-card:hover .glass-card__shine {
     opacity: 1;
   }
-  74% {
-    top: 4%;
-    opacity: 1;
-  }
-  84%,
-  100% {
-    top: 4%;
-    opacity: 0;
-  }
-}
-
-.print-nozzle {
-  animation: nozzle-travel 9.5s linear infinite;
-  animation-delay: -3.4s;
-}
-
-.chamber-plate {
-  background-image:
-    linear-gradient(rgba(176, 141, 92, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(176, 141, 92, 0.22) 1px, transparent 1px);
-  background-size: 22px 22px;
-  transform: perspective(520px) rotateX(64deg);
-  transform-origin: center bottom;
-  mask-image: linear-gradient(to top, black 20%, transparent 88%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -209,17 +412,42 @@ body {
 
   .animate-rise,
   .animate-print,
-  .animate-layers,
-  .print-reveal,
-  .print-nozzle {
+  .animate-layers {
     animation: none;
   }
 
-  .print-reveal {
-    clip-path: none;
+  .cursor-light {
+    display: none;
   }
 
-  .print-nozzle {
-    opacity: 0;
+  .glass-card,
+  .glass-card__shine {
+    transition: none;
+  }
+
+  .glass-card:hover {
+    transform: none;
+  }
+
+  .process-flow__rail,
+  .process-flow__step,
+  .process-flow__node,
+  .process-flow__pulse {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .process-flow__rail {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+  }
+
+  .process-flow__step {
+    opacity: 1;
+    transform: none;
+  }
+
+  .process-flow__node {
+    transform: none;
   }
 }

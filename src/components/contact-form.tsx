@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { GlassCard } from "@/components/glass-card";
 import { inquiryTypes, site, type InquiryType } from "@/lib/site";
 
 type Status = "idle" | "error" | "sent";
@@ -55,7 +56,7 @@ export function ContactForm({
 
   if (status === "sent") {
     return (
-      <div className="rounded-sm border border-line bg-panel p-8 sm:p-10">
+      <GlassCard className="p-8 sm:p-10">
         <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">
           Elküldve
         </p>
@@ -67,15 +68,15 @@ export function ContactForm({
             {site.email}
           </a>
         </p>
-      </div>
+      </GlassCard>
     );
   }
 
   const field =
-    "mt-2 w-full rounded-sm border border-line bg-background px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-accent";
+    "mt-2 w-full rounded-sm border border-line bg-background/70 px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-accent";
 
   return (
-    <form onSubmit={onSubmit} className="rounded-sm border border-line bg-panel p-6 sm:p-8">
+    <GlassCard as="form" onSubmit={onSubmit} className="p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm">
           Név
@@ -129,6 +130,6 @@ export function ContactForm({
           ajánlatadáshoz használunk.
         </p>
       </div>
-    </form>
+    </GlassCard>
   );
 }

@@ -5,7 +5,9 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Adatkezelési tájékoztató",
-  description: `${site.name} adatkezelési tájékoztatója a kapcsolatfelvételhez és az ajánlatadáshoz.`,
+  description:
+    "Hogyan kezeli a Personal Awards Studio az ajánlatkéréskor megadott adataidat: cél, jogalap, tárolási idő és a jogaid.",
+  alternates: { canonical: "/adatkezeles" },
 };
 
 const sections = [

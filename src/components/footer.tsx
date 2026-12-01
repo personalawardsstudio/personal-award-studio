@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { SiteMark } from "@/components/site-mark";
+import { SocialLinks } from "@/components/social-links";
 import { legalNav, nav, site } from "@/lib/site";
 
 export function Footer() {
@@ -16,7 +17,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-6 text-muted">
-              {site.tagline}. {site.city} · {site.tech} · {site.materials}.
+              {site.footerTagline}.
             </p>
           </div>
 
@@ -85,15 +86,32 @@ export function Footer() {
                   {site.city} · {site.legalForm}
                 </li>
               </ul>
+              <p className="mt-8 font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
+                Közösség
+              </p>
+              <SocialLinks className="mt-4" />
             </div>
           </div>
         </div>
 
         <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {site.name}</p>
-          <p className="font-mono tracking-wider uppercase">
-            Layer by layer · {site.city}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {site.socials.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono tracking-wider uppercase transition-colors hover:text-accent"
+              >
+                {item.label}
+              </a>
+            ))}
+            <p className="font-mono tracking-wider uppercase">
+              Layer by layer · {site.city}
+            </p>
+          </div>
         </div>
       </Container>
     </footer>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Newsreader } from "next/font/google";
+import { CursorLight } from "@/components/cursor-light";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/lib/site";
@@ -25,15 +26,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.metaTitle,
-    template: `%s — ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: site.metaTitle,
-    description: site.description,
-    locale: "hu_HU",
     type: "website",
+    locale: "hu_HU",
     siteName: site.name,
+    title: site.ogTitle,
+    description: site.ogDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
   },
   robots: {
     index: true,
@@ -55,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Ugrás a tartalomra
         </a>
         <div className="grain" aria-hidden />
+        <CursorLight />
         <Header />
         <div id="tartalom" className="flex min-h-full flex-col">
           {children}

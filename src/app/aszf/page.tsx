@@ -4,8 +4,9 @@ import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Általános szerződési feltételek",
-  description: `${site.name} általános szerződési feltételei egyedi 3D nyomtatott díjak tervezésére és gyártására.`,
+  title: "ÁSZF",
+  description: `${site.name} általános szerződési feltételei egyedi állatportrék és 3D nyomtatott díjak tervezésére és gyártására.`,
+  alternates: { canonical: "/aszf" },
 };
 
 const sections = [
@@ -19,7 +20,7 @@ const sections = [
   {
     title: "2. A szolgáltatás jellege",
     body: [
-      `A Szolgáltató ${site.tagline.toLowerCase()} tervezését és gyártását végzi ${site.tech} technológiával, ${site.materials} anyagból. A termékek jellemzően a megrendelő igénye szerint készülő, egyedi gyártású tárgyak.`,
+      `A Szolgáltató ${site.serviceScope} tervezését és gyártását végzi ${site.tech} technológiával, ${site.materials} anyagból. A termékek jellemzően a megrendelő igénye szerint készülő, egyedi gyártású tárgyak.`,
       "Az egyedi, a megrendelő utasítása szerint előállított termékre a 45/2014. (II. 26.) Korm. rendelet szerinti 14 napos elállási jog nem vonatkozik, ha a gyártás a megrendelő beleegyezésével megkezdődött.",
     ],
   },

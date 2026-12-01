@@ -54,11 +54,22 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          {site.socials.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[13px] tracking-wide text-muted transition-colors hover:text-foreground"
+            >
+              {item.label}
+            </a>
+          ))}
           <Link
             href="/kapcsolat"
             className="inline-flex h-9 items-center rounded-full bg-accent px-4 text-[13px] font-medium text-ink transition-colors hover:bg-accent-soft"
           >
-            Ajánlat
+            Ajánlatkérés
           </Link>
         </nav>
 
@@ -93,6 +104,19 @@ export function Header() {
               >
                 {item.label}
               </Link>
+            ))}
+            {site.socials.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3 text-lg text-foreground"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+                <span className="ml-2 text-sm text-muted">{item.handle}</span>
+              </a>
             ))}
             <Link
               href="/kapcsolat"

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useId, useState } from "react";
 
 type Work = {
@@ -11,10 +12,22 @@ type Work = {
   proof: { src: string; alt: string; label?: string };
 };
 
-const featuredTitles = new Set(["ZARA", "III. Fehérpart kupa"]);
+function workCta(title: string) {
+  const award =
+    /kupa|érem|trófea|díjsorozat|padel/i.test(title);
+  return award
+    ? { href: "/kapcsolat?tema=dij", label: "Ilyen díjat kérek" }
+    : { href: "/kapcsolat?tema=portre", label: "Ilyet kérek" };
+}
+
+const featuredTitles = new Set([
+  "ZARA – egyedi dombormű francia bulldogról, fekete keretben",
+  "III. Fehérpart kupa – egyedi ponty díjsorozat horgászversenyre",
+]);
 
 function WorkPiece({ work, index }: { work: Work; index: number }) {
   const flip = index % 2 === 1;
+  const cta = workCta(work.title);
 
   return (
     <article className="grid items-center gap-10 border-t border-line pt-12 lg:grid-cols-12 lg:gap-12">
@@ -62,6 +75,12 @@ function WorkPiece({ work, index }: { work: Work; index: number }) {
         </p>
         <h3 className="mt-3 font-display text-3xl">{work.title}</h3>
         <p className="mt-3 max-w-md text-sm leading-6 text-muted">{work.note}</p>
+        <Link
+          href={cta.href}
+          className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-line-strong px-5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent-soft"
+        >
+          {cta.label}
+        </Link>
       </div>
     </article>
   );

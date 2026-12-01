@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Personal Awards Studio — egyéni díjak és szobrok";
+export const alt =
+  "Samu uszkár kisplasztika névvel és a III. Fehérpart kupa díjsorozata – Personal Awards Studio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -33,15 +34,15 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 980 }}>
           <div
             style={{
-              fontSize: 56,
+              fontSize: 52,
               lineHeight: 1.12,
               letterSpacing: -1.2,
             }}
           >
-            Egyéni díjak, szobrok, díszek, ajándéktárgyak, használati tárgyak
+            Kutyaszobor névvel és egyedi díj az alkalomhoz
           </div>
-          <div style={{ marginTop: 24, fontSize: 28, color: "#8f8a80" }}>
-            Budapest · FDM · PLA, PETG, ABS
+          <div style={{ marginTop: 24, fontSize: 26, color: "#8f8a80" }}>
+            Állatportré · egyedi kupa · érem · Budapest
           </div>
         </div>
       </div>

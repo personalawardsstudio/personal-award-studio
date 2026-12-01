@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { usePlayOnceInView } from "@/hooks/use-play-once-in-view";
 
 const reelStyle = `
 .process-reel {
@@ -49,60 +50,11 @@ export function ProcessAmbient() {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    const root = rootRef.current;
-    const video = videoRef.current;
-    if (!root || !video) return;
-
-    video.muted = true;
-    let started = false;
-    let held = false;
-
-    const holdLastFrame = () => {
-      if (held || !Number.isFinite(video.duration) || video.duration === 0) return;
-      held = true;
-      const frame = Math.max(0, video.duration - 0.05);
-      video.pause();
-      if (Math.abs(video.currentTime - frame) > 0.03) video.currentTime = frame;
-    };
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const settle = () => {
-      if (reduced) holdLastFrame();
-    };
-
-    const playOnce = () => {
-      if (started || reduced || held) return;
-      started = true;
-      video.play().catch(() => holdLastFrame());
-    };
-
-    const onTime = () => {
-      if (!video.duration) return;
-      if (video.currentTime >= video.duration - 0.08) holdLastFrame();
-    };
-
-    video.addEventListener("loadedmetadata", settle);
-    video.addEventListener("timeupdate", onTime);
-    video.addEventListener("ended", holdLastFrame);
-    if (video.readyState >= 1) settle();
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) playOnce();
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(root);
-
-    return () => {
-      observer.disconnect();
-      video.removeEventListener("loadedmetadata", settle);
-      video.removeEventListener("timeupdate", onTime);
-      video.removeEventListener("ended", holdLastFrame);
-    };
-  }, []);
+  usePlayOnceInView(videoRef, {
+    rootRef,
+    observeSection: true,
+    threshold: 0.22,
+  });
 
   return (
     <div ref={rootRef} aria-hidden className="pointer-events-none absolute inset-0">
@@ -113,7 +65,7 @@ export function ProcessAmbient() {
         muted
         playsInline
         preload="auto"
-        src="/video/szobor-poz.mp4"
+        src="/video/process-extrude.mp4"
       />
     </div>
   );
