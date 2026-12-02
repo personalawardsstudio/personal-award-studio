@@ -67,7 +67,7 @@ const studioStyle = `
 }
 
 .studio.is-visible .studio-stage {
-  opacity: 0.4;
+  opacity: 0.6;
   scale: 1;
 }
 
@@ -112,7 +112,7 @@ const studioStyle = `
   }
 
   .studio .studio-stage {
-    opacity: 0.4;
+    opacity: 0.6;
     scale: 1;
   }
 }
@@ -165,11 +165,12 @@ export function StudioAmbient() {
           muted
           playsInline
           preload="auto"
+          poster="/video/szobor-poz-poster.jpg"
           src="/video/szobor-poz.mp4"
         />
       </div>
       <div className="studio-floor" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/25" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-transparent lg:from-background lg:via-background/25" />
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
     </div>

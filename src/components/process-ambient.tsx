@@ -65,6 +65,7 @@ export function ProcessAmbient() {
         muted
         playsInline
         preload="auto"
+        poster="/video/process-extrude-poster.jpg"
         src="/video/process-extrude.mp4"
       />
     </div>

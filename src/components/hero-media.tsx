@@ -25,6 +25,7 @@ export function HeroMedia() {
         muted
         playsInline
         preload="auto"
+        poster="/video/hero-print-poster.jpg"
         src="/video/hero-print.mp4"
       />
       <div className="absolute inset-0 bg-background/50" />
