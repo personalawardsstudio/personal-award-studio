@@ -42,8 +42,8 @@ const sections = [
   {
     title: "5. Adattovábbítás",
     body: [
-      "Az üzenetet e-mailben kapjuk, ezért az e-mail-szolgáltatónk címzettként járhat el. Szállításnál a futárszolgálat a kézbesítéshez szükséges adatokat kapja.",
-      "Nem értékesítünk személyes adatot. Harmadik országba csak akkor továbbítunk, ha a tárhely vagy e-mail-szolgáltató ezt a saját szerződésében rögzíti — ezt a végleges tárhelyválasztás után pontosítani kell.",
+      "Az ajánlatkérés kézbesítéséhez a Resend (Resend, Inc., Egyesült Államok) szolgáltatását használjuk. A levél a műhely postafiókjába érkezik; a Resend a kézbesítéshez kezeli a nevet, az e-mail címet és az üzenetet. Szállításnál a futárszolgálat a kézbesítéshez szükséges adatokat kapja.",
+      "Nem értékesítünk személyes adatot. A weboldal tárhelye a Vercel (Vercel Inc.). A Resend és a Vercel az Egyesült Államokban működik, és a saját adatfeldolgozói szerződésük szerint kezelik a hozzájuk jutó adatokat.",
     ],
   },
   {
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
             </article>
           ))}
           <p className="text-xs text-muted">
-            Utolsó frissítés: 2026. november 11. · {site.name}
+            Utolsó frissítés: 2026. december 3. · {site.name}
           </p>
         </Container>
       </section>

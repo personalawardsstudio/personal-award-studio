@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BowlSections } from "@/components/bowl-sections";
 import { Container } from "@/components/container";
 import { CtaButton, CtaPair } from "@/components/cta-pair";
 import { GlassCard } from "@/components/glass-card";
@@ -188,7 +189,7 @@ export default function Home() {
               href="/kapcsolat?tema=portre"
               className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
             >
-              Mutasd a kutyádat
+              Állatportrét kérek
             </Link>
             <Link
               href="/kapcsolat?tema=dij"
@@ -352,12 +353,14 @@ export default function Home() {
                 különleges utómunka az ajánlatban.
               </p>
               <CtaButton href="/kapcsolat?tema=portre" className="mt-8">
-                Mutasd a kutyádat
+                Állatportrét kérek
               </CtaButton>
             </div>
           </div>
         </Container>
       </section>
+
+      <BowlSections />
 
       <section
         id="folyamat"
@@ -418,7 +421,7 @@ export default function Home() {
                 látható: az ülő uszkár tartása a szobron is visszaköszön.
               </p>
               <CtaButton href="/kapcsolat?tema=portre" className="mt-8">
-                Mutasd a kutyádat
+                Állatportrét kérek
               </CtaButton>
             </GlassCard>
             <GlassCard as="article" className="p-8 sm:p-10">

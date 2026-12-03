@@ -39,9 +39,49 @@ export const sculpturePrices = [
   { size: "25 cm", price: "15 990 Ft" },
 ] as const;
 
+export const bowlPrice = "10 990 Ft";
+
+export const bowls = [
+  {
+    id: "bordas-feher",
+    name: "Bordás talp",
+    note: "Fehér palást, fekete bordás talp, a név nagybetűvel.",
+    src: "/munkak/talak/bordas-feher.jpg",
+    alt: "Fehér etetőtál fekete bordás talppal, PABLO névvel a paláston, rozsdamentes betéttel",
+  },
+  {
+    id: "gyurus",
+    name: "Gyűrűs felület",
+    note: "Három gyűrű, ovális táblán írott név.",
+    src: "/munkak/talak/gyurus.jpg",
+    alt: "Fehér, gyűrűs etetőtál ovális Pablo névtáblával és rozsdamentes betéttel",
+  },
+  {
+    id: "fa-tabla",
+    name: "Fa névtábla",
+    note: "Zsályazöld test, a név fa betéten.",
+    src: "/munkak/talak/fa-tabla.jpg",
+    alt: "Zsályazöld etetőtál fa Pablo névtáblával és rozsdamentes betéttel",
+  },
+  {
+    id: "hullamos",
+    name: "Hullámos perem",
+    note: "Homokszínű palást, fekete bordás talp, írott név.",
+    src: "/munkak/talak/hullamos.jpg",
+    alt: "Homokszínű etetőtál hullámos peremmel, fekete bordás talppal és Pablo névvel",
+  },
+] as const;
+
+export const bowlCopy = {
+  title: "Névre szóló etetőtál. Rozsdamentes betéttel.",
+  lede: "A tál a kedvenced nevével készül, rozsdamentes belsővel. A képeken Pablo neve áll — a tiédre a kutya vagy a macska saját neve kerül. Négy forma közül lehet választani: bordás talp, gyűrűs felület, fa névtábla vagy hullámos perem.",
+  note: "Az ár egyelőre egységes. A név a tál része. A szállítás módját az ajánlatban írjuk meg.",
+} as const;
+
 export const nav = [
   { href: "/#munkak", label: "Munkák" },
   { href: "/#szobrok", label: "Kutyaszobor" },
+  { href: "/#talak", label: "Etetőtál" },
   { href: "/#folyamat", label: "Folyamat" },
   { href: "/rolunk", label: "Rólunk" },
   { href: "/kapcsolat", label: "Kapcsolat" },
@@ -54,6 +94,7 @@ export const legalNav = [
 
 export const inquiryTypes = [
   "Állatportré",
+  "Etetőtál",
   "Díj vagy érem",
   "Sorozat",
   "Saját fájl",
@@ -65,6 +106,7 @@ export function inquiryFromTopic(topic: string | undefined): InquiryType {
   if (topic === "dij") return "Díj vagy érem";
   if (topic === "sorozat") return "Sorozat";
   if (topic === "fajl") return "Saját fájl";
+  if (topic === "tal") return "Etetőtál";
   return "Állatportré";
 }
 

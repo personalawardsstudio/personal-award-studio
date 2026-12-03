@@ -8,7 +8,7 @@ const secondary =
 
 export function CtaPair({
   className = "",
-  primaryLabel = "Mutasd a kutyádat",
+  primaryLabel = "Állatportrét kérek",
   secondaryLabel = "Díjat kérek egy alkalomra",
 }: {
   className?: string;

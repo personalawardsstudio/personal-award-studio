@@ -102,7 +102,7 @@ export default function AboutPage() {
               href="/kapcsolat?tema=portre"
               className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink hover:bg-accent-soft"
             >
-              Mutasd a kutyádat
+              Állatportrét kérek
             </Link>
             <Link
               href="/kapcsolat?tema=dij"

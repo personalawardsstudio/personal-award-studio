@@ -4,7 +4,30 @@ import { useState, type FormEvent } from "react";
 import { GlassCard } from "@/components/glass-card";
 import { inquiryTypes, site, type InquiryType } from "@/lib/site";
 
-type Status = "idle" | "error" | "sent";
+type Status = "idle" | "sending" | "error" | "sent";
+
+function mailtoHref(fields: {
+  name: string;
+  email: string;
+  type: string;
+  quantity: string;
+  message: string;
+}) {
+  const subject = encodeURIComponent(`Ajánlatkérés — ${fields.type || "Díj"} — ${fields.name}`);
+  const body = encodeURIComponent(
+    [
+      `Név: ${fields.name}`,
+      `E-mail: ${fields.email}`,
+      fields.type ? `Típus: ${fields.type}` : null,
+      fields.quantity ? `Darabszám: ${fields.quantity}` : null,
+      "",
+      fields.message,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  );
+  return `mailto:${site.email}?subject=${subject}&body=${body}`;
+}
 
 export function ContactForm({
   initialType = "Állatportré",
@@ -13,45 +36,62 @@ export function ContactForm({
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [fallbackHref, setFallbackHref] = useState<string | null>(null);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const type = String(data.get("type") ?? "").trim();
-    const quantity = String(data.get("quantity") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const fields = {
+      name: String(data.get("name") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      type: String(data.get("type") ?? "").trim(),
+      quantity: String(data.get("quantity") ?? "").trim(),
+      message: String(data.get("message") ?? "").trim(),
+      website: String(data.get("website") ?? "").trim(),
+    };
 
-    if (!name || !email || !message) {
+    if (!fields.name || !fields.email || !fields.message) {
       setStatus("error");
       setError("A név, az e-mail és az üzenet megadása szükséges.");
+      setFallbackHref(null);
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
       setStatus("error");
       setError("Kérjük, érvényes e-mail címet adj meg.");
+      setFallbackHref(null);
       return;
     }
 
-    const subject = encodeURIComponent(`Ajánlatkérés — ${type || "Díj"} — ${name}`);
-    const body = encodeURIComponent(
-      [
-        `Név: ${name}`,
-        `E-mail: ${email}`,
-        type ? `Típus: ${type}` : null,
-        quantity ? `Darabszám: ${quantity}` : null,
-        "",
-        message,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    );
-
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setStatus("sent");
+    setStatus("sending");
     setError("");
+    setFallbackHref(null);
+
+    try {
+      const response = await fetch("/api/kapcsolat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+
+      if (!response.ok) {
+        setStatus("error");
+        setError(
+          payload?.error ??
+            "Az üzenetet most nem tudtuk elküldeni. Próbáld újra, vagy írj közvetlenül e-mailben.",
+        );
+        setFallbackHref(mailtoHref(fields));
+        return;
+      }
+
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+      setError("Nincs kapcsolat a szerverrel. Próbáld újra, vagy írj közvetlenül e-mailben.");
+      setFallbackHref(mailtoHref(fields));
+    }
   }
 
   if (status === "sent") {
@@ -62,8 +102,9 @@ export function ContactForm({
         </p>
         <h2 className="mt-4 font-display text-3xl">Köszönjük.</h2>
         <p className="mt-4 max-w-md text-sm leading-6 text-muted">
-          Az e-mail kliensed megnyílt a kitöltött üzenettel. Ha mégsem, írj
-          közvetlenül ide:{" "}
+          Megkaptuk az elképzelésed, és a megadott e-mail címre válaszolunk. A
+          fotókat erre a levélre válaszolva, vagy közvetlenül ide tudod
+          csatolni:{" "}
           <a className="text-foreground underline decoration-line-strong" href={`mailto:${site.email}`}>
             {site.email}
           </a>
@@ -76,7 +117,7 @@ export function ContactForm({
     "mt-2 w-full rounded-sm border border-line bg-background/70 px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-accent";
 
   return (
-    <GlassCard as="form" onSubmit={onSubmit} className="p-6 sm:p-8">
+    <GlassCard as="form" onSubmit={onSubmit} className="relative p-6 sm:p-8" aria-busy={status === "sending"}>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm">
           Név
@@ -112,22 +153,33 @@ export function ContactForm({
         </label>
       </div>
 
+      <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+        Weboldal
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </label>
+
       {status === "error" ? (
         <p className="mt-4 text-sm text-accent-soft" role="alert">
-          {error}
+          {error}{" "}
+          {fallbackHref ? (
+            <a className="text-foreground underline decoration-line-strong" href={fallbackHref}>
+              Megnyitom a levelezőprogramban
+            </a>
+          ) : null}
         </p>
       ) : null}
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
+          disabled={status === "sending"}
+          className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink transition-colors hover:bg-accent-soft disabled:cursor-wait disabled:opacity-70"
         >
-          Elküldöm az elképzelést
+          {status === "sending" ? "Küldés…" : "Elküldöm az elképzelést"}
         </button>
         <p className="max-w-xs text-xs leading-5 text-muted">
-          Az űrlap az e-mail kliensedet nyitja meg. Személyes adatot csak az
-          ajánlatadáshoz használunk.
+          Az üzenet a műhely postafiókjába érkezik. A fotókat a válaszlevélben
+          tudod csatolni. Személyes adatot csak az ajánlatadáshoz használunk.
         </p>
       </div>
     </GlassCard>
